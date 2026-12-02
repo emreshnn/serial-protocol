@@ -16,6 +16,9 @@ Built on [`embedded-c-utils`](https://github.com/emreshnn/embedded-c-utils)
 | Framing | [`frame.c`](src/frame.c) | Delimits messages, escapes special bytes, rejects corrupt frames with CRC-16 |
 | Link | [`link.c`](src/link.c) | Stop-and-wait ARQ: ACKs, timeouts, retransmission, duplicate removal |
 
+**Footprint** (Cortex-M4, Thumb, `-Os`, from the CI log): `frame` 268 B + `link` 408 B =
+**676 B flash**, plus 100 B for `crc`. No static RAM; each `link_t` instance takes about 256 B on a 32-bit MCU (mostly the retransmit buffer).
+
 ### Frame format
 
 ```
